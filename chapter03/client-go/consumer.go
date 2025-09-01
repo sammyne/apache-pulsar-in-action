@@ -33,6 +33,9 @@ func main() {
 	c, err := client.Subscribe(pulsar.ConsumerOptions{
 		Topic:            topic,
 		SubscriptionName: subscriptionName,
+		// 只有 shared 和 key-shared 类型的订阅支持延迟消息：
+		// https://pulsar.apache.org/docs/3.0.x/concepts-messaging/#delayed-message-delivery
+		Type: pulsar.Shared,
 	})
 	if err != nil {
 		log.Fatalf("subscribe: %v", err)

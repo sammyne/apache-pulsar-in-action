@@ -35,8 +35,6 @@ func main() {
 	}
 	defer p.Close()
 
-	deliveryTime := time.Minute*1 + time.Second*30
-
 	for i := range 3 {
 		msg := &pulsar.ProducerMessage{
 			Payload: fmt.Appendf(nil, "delayed-message-id-%d", i),
@@ -45,7 +43,7 @@ func main() {
 				"delayed": "90sec",
 			},
 			EventTime:    time.Now(),
-			DeliverAfter: deliveryTime,
+			DeliverAfter: time.Minute,
 		}
 
 		msgID, err := p.Send(context.Background(), msg)
